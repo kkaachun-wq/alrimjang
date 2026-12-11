@@ -481,8 +481,8 @@ let hydrateToken = 0;
 
 async function hydrateAttachSummaries() {
   const token = ++hydrateToken;
-  const cards = Array.from(listEl.querySelectorAll('.card[data-attach-slot]'));
-  if (!cards.length) return;
+  const slots = Array.from(listEl.querySelectorAll('[data-attach-slot]'));
+  if (!slots.length) return;
   let all;
   try {
     all = await idbAll();
@@ -495,11 +495,11 @@ async function hydrateAttachSummaries() {
     if (!byItem.has(r.itemId)) byItem.set(r.itemId, []);
     byItem.get(r.itemId).push(r);
   });
-  cards.forEach(card => {
+  slots.forEach(slot => {
     if (token !== hydrateToken) return;
-    const slot = card.querySelector('[data-attach-slot]');
-    if (!slot) return;
-    const recs = (byItem.get(card.getAttribute('data-id')) || []).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    const card = slot.closest('.card');
+    const itemId = card ? card.getAttribute('data-id') : null;
+    const recs = (byItem.get(itemId) || []).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
     if (!recs.length) { slot.remove(); return; }
     slot.replaceChildren(...buildAttachSummary(recs));
   });
