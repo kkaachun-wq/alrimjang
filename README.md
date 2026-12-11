@@ -56,6 +56,6 @@ GitHub Pages(main 브랜치 루트)로 배포됩니다. `index.html` 을 루트�
 
 ## 배포 후 코드를 고칠 때
 
-`sw.js` 맨 위의 `CACHE` 이름 숫자를 올려 주세요(`alrimjang-v3` → `alrimjang-v4`).
+`sw.js` 맨 위의 `CACHE` 이름 숫자를 올려 주세요(`alrimjang-v5` → `alrimjang-v6`).
 폰에 캐시된 예전 파일이 지워지고 새 파일로 바뀝니다. 이번 배포에서 이미 화면(문서)은
 네트워크 우선, 나머지 파일은 캐시 우선 + 뒤에서 갱신으로 바꿔 두었습니다.
