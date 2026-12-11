@@ -1170,6 +1170,8 @@ function importJson(file) {
       save(true);
       render();
       toast(added ? `${added}개 항목을 불러왔습니다` : '이미 있는 항목입니다');
+      // 다른 기기에서 만든 백업에는 첨부 개수만 있으므로 이 기기의 실제 파일과 맞춥니다.
+      reconcileAttachments();
     } catch (err) {
       console.warn(err);
       toast('파일을 읽지 못했습니다. 백업 파일인지 확인해 주세요.');

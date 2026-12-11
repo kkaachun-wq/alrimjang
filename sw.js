@@ -2,12 +2,12 @@
  * 배포를 새로 할 때는 아래 CACHE 이름의 숫자를 올려 주세요(v3 → v4).
  * 그러면 폰에 남아 있던 예전 파일이 지워지고 새 파일로 바뀝니다.
  */
-const CACHE = 'alrimjang-v4';
+const CACHE = 'alrimjang-v5';
 const ASSETS = [
   './',
   'index.html',
-  'style.css?v=4',
-  'app.js?v=4',
+  'style.css?v=5',
+  'app.js?v=5',
   'manifest.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
