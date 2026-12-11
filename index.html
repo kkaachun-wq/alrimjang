@@ -89,6 +89,18 @@
       <input id="f_tags" class="input" type="text" placeholder="예: 병원, 12월" autocomplete="off">
     </div>
 
+    <div class="field">
+      <span class="label">첨부 파일 <span class="opt">(사진·PDF·문서, 여러 개)</span></span>
+      <div class="attach-list" id="attachList"></div>
+      <div class="attach-btns">
+        <label class="btn-soft" for="f_photo">🖼️ 사진</label>
+        <input type="file" id="f_photo" accept="image/*" multiple hidden>
+        <label class="btn-soft" for="f_files">📎 파일</label>
+        <input type="file" id="f_files" multiple hidden>
+      </div>
+      <p class="hint" id="attachHint">사진과 파일은 이 기기 브라우저(IndexedDB)에만 저장되며 서버로 보내지 않습니다. 저장을 눌러야 반영됩니다.</p>
+    </div>
+
     <div class="field todo-only" id="dueField">
       <span class="label">마감</span>
       <div class="due-row">
@@ -148,9 +160,16 @@
     <div class="menu-group">
       <h3>백업</h3>
       <p class="hint">모든 내용은 이 폰의 브라우저에만 저장됩니다. 폰을 바꾸거나 브라우저 기록을 지우기 전에 백업 파일을 받아 두세요.</p>
+      <p class="hint">JSON 백업에는 <b>글 내용</b>만 담깁니다. 사진·PDF 첨부는 용량이 커서 백업 파일에 들어가지 않고 이 기기 안에만 남습니다.</p>
       <button class="btn-soft" id="btnExport" type="button">⬇️ JSON 백업 내보내기</button>
       <label class="btn-soft" for="importFile">⬆️ 백업 파일 불러오기</label>
       <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+
+    <div class="menu-group">
+      <h3>첨부 파일</h3>
+      <p class="hint" id="storageHint">사진·PDF 등 첨부는 이 기기 브라우저에 저장됩니다.</p>
+      <button class="btn-soft" id="btnPurge" type="button">🧹 쓰이지 않는 첨부 정리</button>
     </div>
 
     <div class="menu-group">
@@ -166,7 +185,7 @@
 
     <div class="menu-group">
       <h3>정보</h3>
-      <p class="hint">기록 <b id="statCount">0</b>개 · 저장 위치: 이 기기 브라우저(localStorage). 서버로 보내지 않습니다.</p>
+      <p class="hint">기록 <b id="statCount">0</b>개 · 첨부 <b id="statFiles">0</b>개(<span id="statFileSize">0KB</span>) · 저장 위치: 이 기기 브라우저(localStorage·IndexedDB). 서버로 보내지 않습니다.</p>
     </div>
 
   </div>
@@ -180,6 +199,22 @@
       <button class="btn-primary danger" id="confirmYes" type="button">삭제</button>
     </div>
   </div>
+</div>
+
+<!-- 사진 크게 보기 -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <div class="viewer-bar">
+    <p class="viewer-caption" id="viewerCaption"></p>
+    <div class="viewer-tools">
+      <button class="viewer-btn" id="viewerDl" type="button" aria-label="이 사진 내려받기">⬇</button>
+      <button class="viewer-btn" id="viewerClose" type="button" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="viewer-stage">
+    <img id="viewerImg" alt="">
+  </div>
+  <button class="viewer-nav prev" id="viewerPrev" type="button" aria-label="이전 사진">‹</button>
+  <button class="viewer-nav next" id="viewerNext" type="button" aria-label="다음 사진">›</button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
