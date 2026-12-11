@@ -6,8 +6,8 @@ const CACHE = 'alrimjang-v3';
 const ASSETS = [
   './',
   'index.html',
-  'style.css',
-  'app.js',
+  'style.css?v=3',
+  'app.js?v=3',
   'manifest.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
